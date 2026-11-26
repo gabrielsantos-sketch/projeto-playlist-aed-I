@@ -13,3 +13,9 @@ Para **cada função**, preencher:
 - `tamanho == 0` se e somente se `inicio == NULL`.
 - Há exatamente `tamanho` nós alcançáveis a partir de `inicio`.
 - O último nó aponta para `NULL` e não há ciclos.
+
+## M02
+- `t_lse *lse_criar(void)`: aloca dinamicamente o descritor `t_lse` com `inicio = NULL` e `tamanho = 0`. Retorna o ponteiro válido ou `NULL` em caso de falha de alocação.
+- `int lse_tamanho(const t_lse *l)`: consulta a quantidade atual de elementos armazenados na lista em $O(1)$. Retorna `0` para lista recém-criada (ou ponteiro `NULL`).
+- `void *lse_primeiro(const t_lse *l)`: retorna o ponteiro genérico (`void *`) para a carga do primeiro nó (`l->inicio->carga`), ou `NULL` quando a lista está vazia (`l == NULL` ou `l->inicio == NULL`), sem expor a estrutura interna `t_elem`.
+- `void lse_destruir(t_lse *l, void (*destruir)(void *))`: libera os nós internos (`t_elem`) e o descritor `t_lse`. Se o callback `destruir` for `NULL`, preserva intactas as cargas alocadas por terceiros; se não for `NULL`, invoca `destruir(carga)` antes de liberar cada nó.
