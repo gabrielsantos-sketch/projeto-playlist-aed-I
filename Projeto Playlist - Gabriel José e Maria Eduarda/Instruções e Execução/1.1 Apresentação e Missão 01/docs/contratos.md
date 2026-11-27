@@ -19,3 +19,8 @@ Para **cada função**, preencher:
 - `int lse_tamanho(const t_lse *l)`: consulta a quantidade atual de elementos armazenados na lista em $O(1)$. Retorna `0` para lista recém-criada (ou ponteiro `NULL`).
 - `void *lse_primeiro(const t_lse *l)`: retorna o ponteiro genérico (`void *`) para a carga do primeiro nó (`l->inicio->carga`), ou `NULL` quando a lista está vazia (`l == NULL` ou `l->inicio == NULL`), sem expor a estrutura interna `t_elem`.
 - `void lse_destruir(t_lse *l, void (*destruir)(void *))`: libera os nós internos (`t_elem`) e o descritor `t_lse`. Se o callback `destruir` for `NULL`, preserva intactas as cargas alocadas por terceiros; se não for `NULL`, invoca `destruir(carga)` antes de liberar cada nó.
+
+## M03 — Contratos e Decisões de Memória
+- `lse_percorrer(lista, cb_visitar)`: visita cada carga do início ao fim; se `lista == NULL` ou `cb_visitar == NULL`, não executa nenhuma ação.
+- **Carga `NULL`:** permitida em `lse_inserir_inicio` (um nó com carga `NULL` continua sendo contado em `tamanho` e visitado no percurso).
+- **Responsabilidade de memória:** a lista aloca e libera apenas os nós (`t_elem`). Em `lse_destruir(lista, destruir)`, cada nó é liberado com `free`; a carga só é liberada se o callback `destruir != NULL` for fornecido pelo chamador.

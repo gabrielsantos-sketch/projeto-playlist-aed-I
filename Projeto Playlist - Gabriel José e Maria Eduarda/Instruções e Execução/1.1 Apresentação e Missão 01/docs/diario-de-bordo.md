@@ -18,3 +18,8 @@
   - Implementação das operações fundamentais do TAD LSE em `src/lse.c` (`lse_criar`, `lse_tamanho`, `lse_primeiro` e `lse_destruir`).
   - Validação da suíte incremental de contrato (`make -f missoes/M02/Makefile.incremental test_m02`).
   - Atualização incremental da documentação técnica (`contratos.md`, `arquitetura.md`, `diario-de-bordo.md` e `relatorio-testes.md`).
+
+## M03 — Registro da Missão
+- **Data:** 27/11/2026
+- **Implementado:** declaração de `t_visitar` e `lse_percorrer` em `include/lse.h`; implementação de `lse_inserir_inicio`, `lse_percorrer` e `lse_destruir` com callback em `src/lse.c`.
+- **Dificuldades e soluções:** ajuste das declarações de interface no cabeçalho e estruturação dos casos de teste em `missoes/M03/test_m03.c` cobrindo cargas `int`, structs semelhantes a `t_musica`, carga `NULL` e destruição no heap.

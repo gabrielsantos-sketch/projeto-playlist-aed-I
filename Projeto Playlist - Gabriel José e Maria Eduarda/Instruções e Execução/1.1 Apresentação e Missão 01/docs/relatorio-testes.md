@@ -19,3 +19,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
   - `m02_incremental: missoes/M02/TESTE_INCREMENTAL_M02.c:8: teste_lista_vazia: Assertion 'l != NULL && "lse_criar deve retornar uma lista valida"' failed.`
 - **Resultado DEPOIS da implementação:**
   - Sucesso completo: `M02: teste de contrato passou.` (compilado com `-std=c11 -Wall -Wextra -Wpedantic -g` sem warnings).
+
+## M03 — Resultados dos Testes
+- **Comando:** `make -f missoes/M03/Makefile.incremental test_m03`
+- **Compilação:** `gcc -std=c11 -Wall -Wextra -Wpedantic` sem erros ou warnings.
+- **Cenários validados:** lista vazia, inserção de 1 e 3 elementos (ordem LIFO), independência de tipo (`int` e `t_musica_teste`), carga `NULL`, destruição sem liberar cargas automáticas e destruição com callback no heap.
+- **Resultado:** `M03: todos os testes passaram.`
