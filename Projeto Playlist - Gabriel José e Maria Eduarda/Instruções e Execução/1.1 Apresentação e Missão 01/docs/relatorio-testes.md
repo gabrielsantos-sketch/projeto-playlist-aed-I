@@ -37,3 +37,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 ## Missão 05 (M05) — Relatório de Testes
 - Execução: test_m05, test_m04 e test_m03 aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
 - Cobertura: vazia, início, meio, fim, estabilidade (musica_t), argumentos NULL e reinserção.
+
+---
+
+## Missão 06 (M06) — Relatório de Testes
+- Execução: test_m06, test_m05, test_m04 e test_m03 aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
+- Cobertura: LIFO, topo não destrutivo, instâncias independentes, propriedade de cargas (callback NULL e free), argumentos NULL e intercalação (A, B, C -> topo/pop C -> push D -> D, B, A).

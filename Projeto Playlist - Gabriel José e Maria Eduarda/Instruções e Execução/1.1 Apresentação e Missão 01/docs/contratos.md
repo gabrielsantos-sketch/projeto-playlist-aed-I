@@ -39,3 +39,9 @@ Para **cada função**, preencher:
 
 ## Missão 05 (M05) — Contrato
 - lse_inserir_ordenado(lista, carga, comparar): exige lista e comparar != NULL e lista ordenada; insere empates após iguais (<= 0); retorna 1 ou 0 sem alterar a lista; aloca só t_elem.
+
+---
+
+## Missão 06 (M06) — Contratos e Propriedade
+- Delegação: criar->lse_criar (libera t_pilha se lse_criar falhar), empilhar->lse_inserir_inicio, desempilhar->lse_remover_inicio, topo->lse_primeiro, destruir->lse_destruir + free(pilha).
+- Propriedade: pilha não copia cargas; destruir com callback NULL preserva referências emprestadas (músicas da biblioteca), enquanto callback não nulo libera cargas exclusivas.

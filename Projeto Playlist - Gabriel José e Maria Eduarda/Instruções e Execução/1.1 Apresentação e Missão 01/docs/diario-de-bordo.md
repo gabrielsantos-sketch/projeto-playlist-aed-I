@@ -35,3 +35,9 @@
 ## Missão 05 (M05) — Registro da Dupla
 - Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
 - Atividades: implementação de lse_inserir_ordenado em src/lse.c; testes e regressão (M03-M05) com AddressSanitizer; atualização dos docs.
+
+---
+
+## Missão 06 (M06) — Registro da Dupla
+- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
+- Atividades: implementação de src/pilha.c por composição sobre t_lse; criação do teste teste_intercalacao; validação de regressão (M03-M06) e AddressSanitizer; atualização dos docs.

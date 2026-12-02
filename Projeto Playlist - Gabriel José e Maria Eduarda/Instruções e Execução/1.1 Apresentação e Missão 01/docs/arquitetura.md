@@ -51,3 +51,10 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Pseudocódigo: avança anterior e atual enquanto atual != NULL && comparar(atual->carga, carga) <= 0; liga novo->prox = atual e anterior->prox = novo (ou lista->inicio = novo).
 - Ponteiros (anterior, atual, novo): Vazia (NULL, NULL -> inicio=novo); Início (NULL, inicio -> novo->prox=inicio); Meio (pred, suc -> pred->prox=novo); Fim (último, NULL -> último->prox=novo).
 - Complexidade: Tempo O(1) melhor caso e O(n) pior caso; espaço O(1). Critério <= 0 garante estabilidade; t_comparador desacopla src/lse.c.
+
+---
+
+## Missão 06 (M06) — TAD Pilha por Composição
+- Composição: struct pilha { t_lse *lista; } encapsula t_lse via API pública (lse.h), sem acessar t_elem nem duplicar encadeamento.
+- Estado (Atividade 1): empilhar A, B, C -> topo [C->B->A]; topo() lê C sem remover; desempilhar() retira C -> [B->A]; empilhar D -> [D->B->A]. Saída restante: D, depois B, depois A.
+- Complexidade: empilhar, desempilhar e topo em O(1) (operam na cabeça da LSE; remover no fim de LSE sem ponteiro de cauda custaria O(n)); destruir em O(n).
