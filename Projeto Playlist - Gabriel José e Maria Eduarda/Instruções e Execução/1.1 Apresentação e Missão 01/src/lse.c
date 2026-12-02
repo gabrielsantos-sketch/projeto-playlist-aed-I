@@ -12,6 +12,7 @@ struct lse {
     int tamanho;
 };
 
+// MISSAO 02: Criacao e consultas basicas da lista vazia
 t_lse *lse_criar(void) {
     return (t_lse *)calloc(1, sizeof(t_lse));
 }
@@ -24,6 +25,7 @@ void *lse_primeiro(const t_lse *l) {
     return (l && l->inicio) ? l->inicio->carga : NULL;
 }
 
+// MISSAO 03: Insercao no inicio, percurso com callback e destruicao
 int lse_inserir_inicio(t_lse *l, void *c) {
     if (l == NULL) return 0;
 
@@ -62,8 +64,89 @@ void lse_destruir(t_lse *l, void (*destruir)(void *)) {
     free(l);
 }
 
-int lse_inserir_fim(t_lse *l, void *c) { (void)l; (void)c; return 0; }
-void *lse_remover_inicio(t_lse *l) { (void)l; return NULL; }
-void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; }
-void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) { (void)l; (void)ch; (void)cmp; return NULL; }
-int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) { (void)l; (void)c; (void)cmp; return 0; }
+// MISSAO 04: Insercao no fim, busca e remocao
+int lse_inserir_fim(t_lse *l, void *c) {
+    if (l == NULL) return 0;
+
+    t_elem *novo = (t_elem *)malloc(sizeof(t_elem));
+    if (novo == NULL) return 0;
+
+    novo->carga = c;
+    novo->prox = NULL;
+
+    if (l->inicio == NULL) {
+        l->inicio = novo;
+    } else {
+        t_elem *atual = l->inicio;
+        while (atual->prox != NULL) {
+            atual = atual->prox;
+        }
+        atual->prox = novo;
+    }
+
+    l->tamanho++;
+    return 1;
+}
+
+void *lse_remover_inicio(t_lse *l) {
+    if (l == NULL || l->inicio == NULL) return NULL;
+
+    t_elem *removido = l->inicio;
+    void *carga = removido->carga;
+
+    l->inicio = removido->prox;
+    free(removido);
+    l->tamanho--;
+
+    return carga;
+}
+
+void *lse_buscar(const t_lse *l, const void *ch, t_comparador cmp) {
+    if (l == NULL || cmp == NULL) return NULL;
+
+    t_elem *atual = l->inicio;
+    while (atual != NULL) {
+        if (cmp(atual->carga, ch) == 0) {
+            return atual->carga;
+        }
+        atual = atual->prox;
+    }
+
+    return NULL;
+}
+
+void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) {
+    if (l == NULL || cmp == NULL || l->inicio == NULL) return NULL;
+
+    t_elem *anterior = NULL;
+    t_elem *atual = l->inicio;
+
+    while (atual != NULL) {
+        if (cmp(atual->carga, ch) == 0) {
+            void *carga = atual->carga;
+
+            if (anterior == NULL) {
+                l->inicio = atual->prox;
+            } else {
+                anterior->prox = atual->prox;
+            }
+
+            free(atual);
+            l->tamanho--;
+            return carga;
+        }
+
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    return NULL;
+}
+
+// MISSAO 05: Insercao ordenada (A implementar na M05)
+int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) {
+    (void)l;
+    (void)c;
+    (void)cmp;
+    return 0;
+}

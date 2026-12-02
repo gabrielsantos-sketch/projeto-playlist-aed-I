@@ -24,3 +24,13 @@ Para **cada função**, preencher:
 - `lse_percorrer(lista, cb_visitar)`: visita cada carga do início ao fim; se `lista == NULL` ou `cb_visitar == NULL`, não executa nenhuma ação.
 - **Carga `NULL`:** permitida em `lse_inserir_inicio` (um nó com carga `NULL` continua sendo contado em `tamanho` e visitado no percurso).
 - **Responsabilidade de memória:** a lista aloca e libera apenas os nós (`t_elem`). Em `lse_destruir(lista, destruir)`, cada nó é liberado com `free`; a carga só é liberada se o callback `destruir != NULL` for fornecido pelo chamador.
+
+---
+
+## Missão 04 (M04) — Contratos e Posse de Memória
+- `lse_inserir_fim(lista, carga)`: insere no fim e incrementa `tamanho`; retorna `1` ou `0` se `lista == NULL`/erro.
+- `lse_buscar(lista, chave, comparar)`: retorna a 1ª `carga` com `comparar(carga, chave) == 0` ou `NULL` (sem alterar a lista).
+- `lse_remover_inicio(lista)`: remove o 1º nó, libera apenas `t_elem` e devolve `carga` (ou `NULL`).
+- `lse_remover(lista, chave, comparar)`: remove o 1º nó correspondente, reencadeia, libera `t_elem` e devolve `carga`.
+- **Posse de memória:** A lista libera apenas `t_elem`; liberar `carga` cabe ao chamador.
+- **Ambiguidade do `NULL`:** Como `carga == NULL` é aceita (M03) e `NULL` também sinaliza ausência/erro na M04, uma API futura pode adotar `int lse_buscar_seguro(..., void **saida)` separando status e valor.

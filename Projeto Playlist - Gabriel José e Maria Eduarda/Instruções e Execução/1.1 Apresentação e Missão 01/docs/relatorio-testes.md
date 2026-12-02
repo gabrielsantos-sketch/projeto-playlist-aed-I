@@ -25,3 +25,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 - **Compilação:** `gcc -std=c11 -Wall -Wextra -Wpedantic` sem erros ou warnings.
 - **Cenários validados:** lista vazia, inserção de 1 e 3 elementos (ordem LIFO), independência de tipo (`int` e `t_musica_teste`), carga `NULL`, destruição sem liberar cargas automáticas e destruição com callback no heap.
 - **Resultado:** `M03: todos os testes passaram.`
+
+---
+
+## Missão 04 (M04) — Relatório de Testes
+- **Execução:** `test_m04` e `test_m03` aprovados (`-Wall -Wextra -Wpedantic`), sem vazamentos no AddressSanitizer (`-fsanitize=address`).
+- **Cobertura:** Inserção no fim (vazia/não vazia), busca (início, meio, fim, inexistente sem alterar lista), remoção (início, meio, fim, único nó, duplicadas, inexistente), reinserção, registro `musica_t` e argumentos `NULL`.

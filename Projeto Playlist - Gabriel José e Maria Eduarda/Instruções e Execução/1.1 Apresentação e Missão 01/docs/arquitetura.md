@@ -26,3 +26,21 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - `t_elem` permanece privado em `src/lse.c` (`void *carga`, `struct elem *prox`), mantendo `t_lse` como tipo opaco para a aplicação.
 - `lse_inserir_inicio` aloca um novo nó `t_elem`, aponta `novo->prox` para o antigo `l->inicio`, atualiza `l->inicio = novo` e incrementa `l->tamanho` em $O(1)$.
 - `lse_percorrer` itera do início ao fim invocando o callback `t_visitar` sobre `atual->carga` sem expor os nós.
+
+---
+
+## Missão 04 (M04) — Inserção no Fim, Busca e Remoção
+
+### Decisões de Projeto
+- **Inserção no fim (`lse_inserir_fim`):** Mantém `struct lse` com `inicio` e `tamanho` (sem ponteiro `fim`), percorrendo até o último nó em O(n).
+- **Busca (`lse_buscar`):** Percorre a lista aplicando `t_comparador` sem alterar ponteiros, retornando a primeira carga correspondente.
+- **Remoções (`lse_remover_inicio` e `lse_remover`):** Reencadeiam `inicio` ou `anterior->prox`, decrementam `tamanho`, liberam apenas `t_elem` e devolvem `void *carga`.
+- **Desacoplamento:** `src/lse.c` permanece independente de `t_musica`.
+
+### Diagramas de Ponteiros nas Remoções (Atividade 1)
+1. **Lista vazia (`tamanho = 0`):** `lista->inicio -> NULL` (remoção retorna `NULL` sem alterar ponteiros).
+2. **Lista com 1 nó (`tamanho = 1`):** `lista->inicio -> [A] -> NULL` passa para `lista->inicio -> NULL` (`[A]` liberado; `tamanho = 0`).
+3. **Lista com 3 nós (`A -> B -> C`, `tamanho = 3`):**
+   - **Remover início (`A`):** `lista->inicio` aponta para `[B]` (`[B] -> [C] -> NULL`; `[A]` liberado; `tamanho = 2`).
+   - **Remover meio (`B`):** `[A]->prox` aponta para `[C]` (`[A] -> [C] -> NULL`; `[B]` liberado; `tamanho = 2`).
+   - **Remover fim (`C`):** `[B]->prox` aponta para `NULL` (`[A] -> [B] -> NULL`; `[C]` liberado; `tamanho = 2`).
