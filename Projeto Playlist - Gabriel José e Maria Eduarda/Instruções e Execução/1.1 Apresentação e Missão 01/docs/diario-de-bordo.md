@@ -29,3 +29,9 @@
 ## Missão 04 (M04) — Registro da Dupla
 - **Integrantes:** Maria Eduarda Carmin da Penha e Gabriel José
 - **Atividades:** Extração do kit M04; desenho dos ponteiros nas remoções (0, 1 e 3 nós); implementação de `lse_inserir_fim`, `lse_remover_inicio`, `lse_buscar` e `lse_remover` em `src/lse.c`; testes em `missoes/M04/test_m04.c` e regressão em `missoes/M03/test_m03.c`; validação de memória com `-fsanitize=address`; atualização dos docs.
+
+---
+
+## Missão 05 (M05) — Registro da Dupla
+- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
+- Atividades: implementação de lse_inserir_ordenado em src/lse.c; testes e regressão (M03-M05) com AddressSanitizer; atualização dos docs.

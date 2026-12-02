@@ -31,3 +31,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 ## Missão 04 (M04) — Relatório de Testes
 - **Execução:** `test_m04` e `test_m03` aprovados (`-Wall -Wextra -Wpedantic`), sem vazamentos no AddressSanitizer (`-fsanitize=address`).
 - **Cobertura:** Inserção no fim (vazia/não vazia), busca (início, meio, fim, inexistente sem alterar lista), remoção (início, meio, fim, único nó, duplicadas, inexistente), reinserção, registro `musica_t` e argumentos `NULL`.
+
+---
+
+## Missão 05 (M05) — Relatório de Testes
+- Execução: test_m05, test_m04 e test_m03 aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
+- Cobertura: vazia, início, meio, fim, estabilidade (musica_t), argumentos NULL e reinserção.

@@ -34,3 +34,8 @@ Para **cada função**, preencher:
 - `lse_remover(lista, chave, comparar)`: remove o 1º nó correspondente, reencadeia, libera `t_elem` e devolve `carga`.
 - **Posse de memória:** A lista libera apenas `t_elem`; liberar `carga` cabe ao chamador.
 - **Ambiguidade do `NULL`:** Como `carga == NULL` é aceita (M03) e `NULL` também sinaliza ausência/erro na M04, uma API futura pode adotar `int lse_buscar_seguro(..., void **saida)` separando status e valor.
+
+---
+
+## Missão 05 (M05) — Contrato
+- lse_inserir_ordenado(lista, carga, comparar): exige lista e comparar != NULL e lista ordenada; insere empates após iguais (<= 0); retorna 1 ou 0 sem alterar a lista; aloca só t_elem.

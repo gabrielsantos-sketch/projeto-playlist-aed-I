@@ -44,3 +44,10 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
    - **Remover início (`A`):** `lista->inicio` aponta para `[B]` (`[B] -> [C] -> NULL`; `[A]` liberado; `tamanho = 2`).
    - **Remover meio (`B`):** `[A]->prox` aponta para `[C]` (`[A] -> [C] -> NULL`; `[B]` liberado; `tamanho = 2`).
    - **Remover fim (`C`):** `[B]->prox` aponta para `NULL` (`[A] -> [B] -> NULL`; `[C]` liberado; `tamanho = 2`).
+
+---
+
+## Missão 05 (M05) — Inserção Ordenada
+- Pseudocódigo: avança anterior e atual enquanto atual != NULL && comparar(atual->carga, carga) <= 0; liga novo->prox = atual e anterior->prox = novo (ou lista->inicio = novo).
+- Ponteiros (anterior, atual, novo): Vazia (NULL, NULL -> inicio=novo); Início (NULL, inicio -> novo->prox=inicio); Meio (pred, suc -> pred->prox=novo); Fim (último, NULL -> último->prox=novo).
+- Complexidade: Tempo O(1) melhor caso e O(n) pior caso; espaço O(1). Critério <= 0 garante estabilidade; t_comparador desacopla src/lse.c.

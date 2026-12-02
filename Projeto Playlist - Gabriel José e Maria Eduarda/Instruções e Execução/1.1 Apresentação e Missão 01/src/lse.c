@@ -143,10 +143,31 @@ void *lse_remover(t_lse *l, const void *ch, t_comparador cmp) {
     return NULL;
 }
 
-// MISSAO 05: Insercao ordenada (A implementar na M05)
+
+// MISSAO 05: Insercao ordenada
 int lse_inserir_ordenado(t_lse *l, void *c, t_comparador cmp) {
-    (void)l;
-    (void)c;
-    (void)cmp;
-    return 0;
+    if (l == NULL || cmp == NULL) return 0;
+
+    t_elem *novo = (t_elem *)malloc(sizeof(t_elem));
+    if (novo == NULL) return 0;
+
+    novo->carga = c;
+
+    t_elem *anterior = NULL;
+    t_elem *atual = l->inicio;
+
+    while (atual != NULL && cmp(atual->carga, c) <= 0) {
+        anterior = atual;
+        atual = atual->prox;
+    }
+
+    novo->prox = atual;
+    if (anterior == NULL) {
+        l->inicio = novo;
+    } else {
+        anterior->prox = novo;
+    }
+
+    l->tamanho++;
+    return 1;
 }
