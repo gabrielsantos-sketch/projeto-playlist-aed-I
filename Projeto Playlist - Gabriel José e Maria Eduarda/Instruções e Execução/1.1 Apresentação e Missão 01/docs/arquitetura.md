@@ -65,3 +65,10 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Estrutura: struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; } usa apenas pilha.h, sem acessar t_lse ou t_elem.
 - Complexidade: anterior e avancar custam O(1) (operações fixas de topo/empilhar/desempilhar); reproduzir custa O(1) com avanco vazio ou O(k) para esvaziar k itens do avanco.
 - Reflexões: a mesma t_musica pode aparecer várias vezes no histórico (referência compartilhada); para evitar ponteiros pendentes ao excluir músicas na biblioteca, deve-se removê-las antes do controlador.
+
+---
+
+## Missão 08 (M08) — TAD Fila e Otimização da LSE
+- Simulação FIFO (Atividade 1): fila [A, B, C] (frente A, fim C) -> desenfileirar() retira A [B, C] -> desenfileirar() retira B [C] -> enfileirar(D) resulta em [C, D].
+- Otimização: acréscimo de t_elem *fim privado em struct lse. Inspeção de lse_inserir_fim confirma ausência de laços (liga l->fim->prox = novo e atualiza l->fim = novo diretamente).
+- Complexidade: enfileirar passa de O(n) para O(1); desenfileirar/frente O(1); inserir_ordenado/remover pior caso O(n); destruir O(n); espaço extra O(1).

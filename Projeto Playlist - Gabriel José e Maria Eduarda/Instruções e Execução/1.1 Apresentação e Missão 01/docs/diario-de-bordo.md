@@ -47,3 +47,9 @@
 ## Missão 07 (M07) — Registro da Dupla
 - Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
 - Atividades: criação de include/player.h e src/player.c por composição sobre t_pilha; teste próprio teste_historico_repetido; validação de regressão (M03-M07) e AddressSanitizer; atualização dos docs.
+
+---
+
+## Missão 08 (M08) — Registro da Dupla
+- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
+- Atividades: implementação de src/fila.c por composição; validação pré-otimização; acréscimo de t_elem *fim em src/lse.c; regressão (M03-M08) com AddressSanitizer; atualização dos docs.

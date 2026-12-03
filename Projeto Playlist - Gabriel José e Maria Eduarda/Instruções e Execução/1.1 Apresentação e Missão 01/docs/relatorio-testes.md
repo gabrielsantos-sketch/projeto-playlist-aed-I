@@ -49,3 +49,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 ## Missão 07 (M07) — Relatório de Testes
 - Execução: test_m07 e regressão (M03-M06) aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
 - Cobertura: navegação linear e ramificada, repetição da mesma referência, múltiplos ocorrências no histórico, instâncias independentes e entradas NULL.
+
+---
+
+## Missão 08 (M08) — Relatório de Testes
+- Execução: test_m08 aprovado antes e depois da otimização; regressão (M03-M07) aprovada (-Wall -Wextra -Wpedantic); -fsanitize=address sem vazamentos.
+- Cobertura: FIFO, instâncias independentes, propriedade de cargas (callback e free), entradas NULL e operações mistas na LSE validando inicio, fim e tamanho.

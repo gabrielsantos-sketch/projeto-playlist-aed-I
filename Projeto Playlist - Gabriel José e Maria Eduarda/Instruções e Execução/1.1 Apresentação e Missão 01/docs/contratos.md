@@ -51,3 +51,9 @@ Para **cada função**, preencher:
 ## Missão 07 (M07) — Contratos e Segurança de Falhas
 - Atomicidade: anterior, avancar e reproduzir consultam pilha_topo e empilham no destino antes de desempilhar da origem; em falha de malloc, o estado anterior permanece intacto.
 - Propriedade: as músicas pertencem à biblioteca; player_destruir chama pilha_destruir(..., NULL) e libera apenas as pilhas e o controlador.
+
+---
+
+## Missão 08 (M08) — Contratos e Invariantes
+- Fila (fila.h): delega criar->lse_criar, enfileirar->lse_inserir_fim, desenfileirar->lse_remover_inicio, frente->lse_primeiro, destruir->lse_destruir + free.
+- Invariantes LSE: vazia (inicio==NULL, fim==NULL, tamanho==0); não vazia (fim->prox==NULL, fim alcançável); 1 nó (inicio==fim). Atualizados em todas as inserções e remoções.
