@@ -45,3 +45,9 @@ Para **cada função**, preencher:
 ## Missão 06 (M06) — Contratos e Propriedade
 - Delegação: criar->lse_criar (libera t_pilha se lse_criar falhar), empilhar->lse_inserir_inicio, desempilhar->lse_remover_inicio, topo->lse_primeiro, destruir->lse_destruir + free(pilha).
 - Propriedade: pilha não copia cargas; destruir com callback NULL preserva referências emprestadas (músicas da biblioteca), enquanto callback não nulo libera cargas exclusivas.
+
+---
+
+## Missão 07 (M07) — Contratos e Segurança de Falhas
+- Atomicidade: anterior, avancar e reproduzir consultam pilha_topo e empilham no destino antes de desempilhar da origem; em falha de malloc, o estado anterior permanece intacto.
+- Propriedade: as músicas pertencem à biblioteca; player_destruir chama pilha_destruir(..., NULL) e libera apenas as pilhas e o controlador.

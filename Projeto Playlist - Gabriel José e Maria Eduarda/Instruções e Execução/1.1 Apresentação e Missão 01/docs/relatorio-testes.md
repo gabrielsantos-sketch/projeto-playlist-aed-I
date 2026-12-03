@@ -43,3 +43,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 ## Missão 06 (M06) — Relatório de Testes
 - Execução: test_m06, test_m05, test_m04 e test_m03 aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
 - Cobertura: LIFO, topo não destrutivo, instâncias independentes, propriedade de cargas (callback NULL e free), argumentos NULL e intercalação (A, B, C -> topo/pop C -> push D -> D, B, A).
+
+---
+
+## Missão 07 (M07) — Relatório de Testes
+- Execução: test_m07 e regressão (M03-M06) aprovados (-Wall -Wextra -Wpedantic) e -fsanitize=address sem vazamentos.
+- Cobertura: navegação linear e ramificada, repetição da mesma referência, múltiplos ocorrências no histórico, instâncias independentes e entradas NULL.

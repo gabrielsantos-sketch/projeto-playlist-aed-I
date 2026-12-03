@@ -58,3 +58,10 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Composição: struct pilha { t_lse *lista; } encapsula t_lse via API pública (lse.h), sem acessar t_elem nem duplicar encadeamento.
 - Estado (Atividade 1): empilhar A, B, C -> topo [C->B->A]; topo() lê C sem remover; desempilhar() retira C -> [B->A]; empilhar D -> [D->B->A]. Saída restante: D, depois B, depois A.
 - Complexidade: empilhar, desempilhar e topo em O(1) (operam na cabeça da LSE; remover no fim de LSE sem ponteiro de cauda custaria O(n)); destruir em O(n).
+
+---
+
+## Missão 07 (M07) — Histórico e Navegação por Composição
+- Estrutura: struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; } usa apenas pilha.h, sem acessar t_lse ou t_elem.
+- Complexidade: anterior e avancar custam O(1) (operações fixas de topo/empilhar/desempilhar); reproduzir custa O(1) com avanco vazio ou O(k) para esvaziar k itens do avanco.
+- Reflexões: a mesma t_musica pode aparecer várias vezes no histórico (referência compartilhada); para evitar ponteiros pendentes ao excluir músicas na biblioteca, deve-se removê-las antes do controlador.
