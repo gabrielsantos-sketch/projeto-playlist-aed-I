@@ -17,3 +17,11 @@ Projeto integrador progressivo, em duplas, em C. Reprodução **simulada**.
 
 ## Como documentar
 Preencher `docs/arquitetura.md`, `docs/contratos.md`, `docs/diario-de-bordo.md` e `docs/relatorio-testes.md` a cada missão. Ver `GUIA_ESTUDANTE.md`.
+
+---
+
+## Estado Atual (Missões M01 a M08 Concluídas)
+- **Módulos implementados:** `lse` (lista simplesmente encadeada genérica com inserção no fim $O(1)$ via `fim`), `pilha` (LIFO por composição), `player` (histórico e avanço) e `fila` (FIFO por composição).
+- **Como compilar e testar:**
+  - Todas as missões integradas: `make test_missoes`
+  - Por missão isolada (ex.): `make -f missoes/M08/Makefile.incremental test_m08`

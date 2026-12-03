@@ -57,3 +57,9 @@ Para **cada função**, preencher:
 ## Missão 08 (M08) — Contratos e Invariantes
 - Fila (fila.h): delega criar->lse_criar, enfileirar->lse_inserir_fim, desenfileirar->lse_remover_inicio, frente->lse_primeiro, destruir->lse_destruir + free.
 - Invariantes LSE: vazia (inicio==NULL, fim==NULL, tamanho==0); não vazia (fim->prox==NULL, fim alcançável); 1 nó (inicio==fim). Atualizados em todas as inserções e remoções.
+
+### Detalhamento Complementar (M05–M08)
+- **`lse_inserir_ordenado(lista, carga, cmp)`:** Pré: `lista != NULL`, `cmp != NULL`, lista ordenada. Pós: insere após iguais (`<= 0`), atualiza `fim` se inserir no final, `tamanho++`, retorna `1` (ou `0` em erro sem alterar lista). Não copia `carga`.
+- **`pilha_criar / empilhar / desempilhar / topo / destruir`:** Pré: `pilha != NULL` (exceto criar/destruir). Pós: delega à cabeça da LSE em $O(1)$; `desempilhar` devolve `carga` sem `free`; `destruir` aceita `NULL` e libera `carga` apenas se callback != `NULL`.
+- **`player_criar / reproduzir / anterior / avancar / atual / destruir`:** Pré: `p != NULL` e `m != NULL` em `reproduzir`. Pós: operações atômicas (empilha destino antes de desempilhar origem); `destruir` nunca libera `t_musica`.
+- **`fila_criar / enfileirar / desenfileirar / frente / destruir`:** Delega à LSE (`inserir_fim` $O(1)$, `remover_inicio` $O(1)$, `primeiro` $O(1)$); `desenfileirar` devolve `carga` sem liberá-la.

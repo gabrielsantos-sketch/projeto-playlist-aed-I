@@ -55,3 +55,9 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 ## Missão 08 (M08) — Relatório de Testes
 - Execução: test_m08 aprovado antes e depois da otimização; regressão (M03-M07) aprovada (-Wall -Wextra -Wpedantic); -fsanitize=address sem vazamentos.
 - Cobertura: FIFO, instâncias independentes, propriedade de cargas (callback e free), entradas NULL e operações mistas na LSE validando inicio, fim e tamanho.
+
+### Detalhamento de Casos, Entradas e Resultados (M05–M08)
+- **M05 (`test_m05`):** Entradas `{20,10,30,25,5,40}` e duplicados `id=10` ("primeira","segunda","terceira") -> Esperado: ordem `{5,10,20,25,30,40}` e preservação da chegada nos empates -> Obtido: `M05: todos os testes passaram.`
+- **M06 (`test_m06`):** Entradas `empilhar(A,B,C)`, `topo()`, `desempilhar()`, `empilhar(D)` -> Esperado: saída `D, B, A` e `liberadas == 2` no callback -> Obtido: `M06: todos os testes passaram.`
+- **M07 (`test_m07`):** Entradas `reproduzir(A,B,C)`, `anterior()` 2x, `avancar()`, `reproduzir(D)` -> Esperado: `atual == D`, `avanco` esvaziado e `t_musica` intactas -> Obtido: `M07: todos os testes passaram.`
+- **M08 (`test_m08`):** Entradas `enfileirar(A,B)`, `desenfileirar()`, `enfileirar(C)` e operações mistas na LSE -> Esperado: ordem FIFO `A, B, C` e `tamanho == 0` ao esvaziar -> Obtido: `M08: testes aprovados`.

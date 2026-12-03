@@ -53,3 +53,8 @@
 ## Missão 08 (M08) — Registro da Dupla
 - Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
 - Atividades: implementação de src/fila.c por composição; validação pré-otimização; acréscimo de t_elem *fim em src/lse.c; regressão (M03-M08) com AddressSanitizer; atualização dos docs.
+
+### Dificuldades Técnicas Superadas (M04–M08)
+- **Sincronização de assinaturas:** Alinhamento do tipo `t_comparador` e de estruturas auxiliares nos testes incrementais sob `-Wall -Wextra -Wpedantic`.
+- **Invariantes do ponteiro `fim` (M08):** Garantia de atualização de `l->fim` ao remover o último nó, esvaziar o único nó (`inicio = fim = NULL`) ou inserir ordenadamente no final em empates.
+- **Fluxo colaborativo Git:** Uso de `git pull --no-rebase` para integrar commits paralelos da dupla sem perda de histórico.
