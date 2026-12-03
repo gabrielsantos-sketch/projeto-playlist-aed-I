@@ -1,60 +1,39 @@
-# Diário de bordo
-## Missão M01 — 11/11
-- Integrantes e papéis:
-- Objetivo:
-- O que implementamos:
-- Decisão técnica e justificativa:
-- Problema encontrado e solução:
-- Evidências de testes:
-- Próxima ação:
+# Diário de Bordo — Projeto MiniPlayer (ICC002)
+- **Dupla:** Maria Eduarda Carmin da Penha e Gabriel José
 
-> Duplicar esta seção a cada missão e alternar os papéis na dupla.
+## Missão 01 (M01) — Setup e Arquitetura Inicial
+- **Maria Eduarda:** Configuração do repositório remoto no GitHub, validação das flags de compilação (`-std=c11 -Wall -Wextra -Wpedantic`) e análise dos cabeçalhos base (`musica.h`, `lse.h`).
+- **Gabriel José:** Clonagem local do projeto, organização das pastas (`include/`, `src/`, `docs/`, `missoes/`) e criação dos arquivos iniciais de documentação.
 
-## M02
-- **Data:** 26/11/2026
-- **Atividades realizadas:**
-  - Extração segura do pacote incremental da M02 em `missoes/M02/` utilizando `unzip -n`, preservando integralmente o código-fonte e os arquivos da M01.
-  - Execução inicial da suíte `TESTE_INCREMENTAL_M02.c` confirmando a falha esperada na asserção `l != NULL` antes da implementação.
-  - Implementação das operações fundamentais do TAD LSE em `src/lse.c` (`lse_criar`, `lse_tamanho`, `lse_primeiro` e `lse_destruir`).
-  - Validação da suíte incremental de contrato (`make -f missoes/M02/Makefile.incremental test_m02`).
-  - Atualização incremental da documentação técnica (`contratos.md`, `arquitetura.md`, `diario-de-bordo.md` e `relatorio-testes.md`).
+## Missão 02 (M02) — Criação e Consultas da LSE
+- **Maria Eduarda:** Implementação de `lse_criar` e `lse_tamanho` em `src/lse.c` com representação opaca (`struct lse`) e alocação zerada (`calloc`).
+- **Gabriel José:** Implementação de `lse_primeiro` e `lse_destruir` (lista vazia), execução de `test_m02` e registro dos contratos iniciais.
 
-## M03 — Registro da Missão
-- **Data:** 27/11/2026
-- **Implementado:** declaração de `t_visitar` e `lse_percorrer` em `include/lse.h`; implementação de `lse_inserir_inicio`, `lse_percorrer` e `lse_destruir` com callback em `src/lse.c`.
-- **Dificuldades e soluções:** ajuste das declarações de interface no cabeçalho e estruturação dos casos de teste em `missoes/M03/test_m03.c` cobrindo cargas `int`, structs semelhantes a `t_musica`, carga `NULL` e destruição no heap.
+## Missão 03 (M03) — Inserção no Início, Percurso e Callback
+- **Maria Eduarda:** Implementação de `lse_inserir_inicio` e `lse_percorrer` com encadeamento de nós (`t_elem`) e callback `t_visitar`.
+- **Gabriel José:** Extensão de `lse_destruir` com callback opcional para cargas, escrita dos testes em `missoes/M03/test_m03.c` e checagem de memória.
 
----
+## Missão 04 (M04) — Inserção no Fim, Busca e Remoções
+- **Maria Eduarda:** Implementação de `lse_inserir_fim` e `lse_buscar` via `t_comparador` e desenho dos diagramas de ponteiros (0, 1 e 3 nós) em `docs/arquitetura.md`.
+- **Gabriel José:** Implementação de `lse_remover_inicio` e `lse_remover` (cabeça, meio e cauda), testes em `missoes/M04/test_m04.c` e regressão (`M03`–`M04`).
 
-## Missão 04 (M04) — Registro da Dupla
-- **Integrantes:** Maria Eduarda Carmin da Penha e Gabriel José
-- **Atividades:** Extração do kit M04; desenho dos ponteiros nas remoções (0, 1 e 3 nós); implementação de `lse_inserir_fim`, `lse_remover_inicio`, `lse_buscar` e `lse_remover` em `src/lse.c`; testes em `missoes/M04/test_m04.c` e regressão em `missoes/M03/test_m03.c`; validação de memória com `-fsanitize=address`; atualização dos docs.
+## Missão 05 (M05) — Inserção Ordenada Estável
+- **Maria Eduarda:** Implementação de `lse_inserir_ordenado` em `src/lse.c` com regra de estabilidade (`<= 0`) e análise de complexidade em `docs/arquitetura.md`.
+- **Gabriel José:** Escrita dos testes em `missoes/M05/test_m05.c` (vazia, início, meio, fim e duplicados com `musica_t`) e validação com AddressSanitizer.
 
----
+## Missão 06 (M06) — TAD Pilha por Composição
+- **Maria Eduarda:** Implementação de `src/pilha.c` por composição sobre `t_lse` (`criar`, `empilhar`, `desempilhar`, `topo`, `destruir`) com tratamento de falha parcial.
+- **Gabriel José:** Criação do teste de intercalação (`teste_intercalacao`) em `missoes/M06/test_m06.c`, regressão (`M03`–`M06`) e atualização dos contratos.
 
-## Missão 05 (M05) — Registro da Dupla
-- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
-- Atividades: implementação de lse_inserir_ordenado em src/lse.c; testes e regressão (M03-M05) com AddressSanitizer; atualização dos docs.
+## Missão 07 (M07) — Histórico e Navegação do Player
+- **Maria Eduarda:** Criação de `include/player.h` e implementação das operações atômicas `player_criar`, `player_reproduzir` e `player_destruir` em `src/player.c`.
+- **Gabriel José:** Implementação de `player_anterior`, `player_avancar` e `player_atual`, escrita de `teste_historico_repetido` em `missoes/M07/test_m07.c` e validação de memória.
 
----
+## Missão 08 (M08) — TAD Fila FIFO e Otimização O(1) da LSE
+- **Maria Eduarda:** Implementação de `src/fila.c` por composição sobre `t_lse` (`criar`, `enfileirar`, `desenfileirar`, `frente`, `destruir`) e testes pré-otimização (`test_m08`).
+- **Gabriel José:** Otimização de `src/lse.c` com ponteiro privado `t_elem *fim` ($O(1)$ no fim), revisão dos invariantes em todas as mutações e regressão (`M03`–`M08`).
 
-## Missão 06 (M06) — Registro da Dupla
-- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
-- Atividades: implementação de src/pilha.c por composição sobre t_lse; criação do teste teste_intercalacao; validação de regressão (M03-M06) e AddressSanitizer; atualização dos docs.
-
----
-
-## Missão 07 (M07) — Registro da Dupla
-- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
-- Atividades: criação de include/player.h e src/player.c por composição sobre t_pilha; teste próprio teste_historico_repetido; validação de regressão (M03-M07) e AddressSanitizer; atualização dos docs.
-
----
-
-## Missão 08 (M08) — Registro da Dupla
-- Integrantes: Maria Eduarda Carmin da Penha e Gabriel José.
-- Atividades: implementação de src/fila.c por composição; validação pré-otimização; acréscimo de t_elem *fim em src/lse.c; regressão (M03-M08) com AddressSanitizer; atualização dos docs.
-
-### Dificuldades Técnicas Superadas (M04–M08)
-- **Sincronização de assinaturas:** Alinhamento do tipo `t_comparador` e de estruturas auxiliares nos testes incrementais sob `-Wall -Wextra -Wpedantic`.
-- **Invariantes do ponteiro `fim` (M08):** Garantia de atualização de `l->fim` ao remover o último nó, esvaziar o único nó (`inicio = fim = NULL`) ou inserir ordenadamente no final em empates.
-- **Fluxo colaborativo Git:** Uso de `git pull --no-rebase` para integrar commits paralelos da dupla sem perda de histórico.
+### Dificuldades Técnicas Superadas em Conjunto
+- Alinhamento de assinaturas (`t_comparador`) e estruturas auxiliares nos testes incrementais sob `-Wall -Wextra -Wpedantic`.
+- Manutenção dos invariantes de `t_elem *fim` ao esvaziar a lista, remover o último nó ou inserir ordenadamente no final em empates.
+- Sincronização paralela do repositório remoto com `git pull --no-rebase` sem perda de histórico.
