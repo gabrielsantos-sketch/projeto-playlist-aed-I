@@ -72,3 +72,20 @@ MiniPlayer → (LSE, Pilha, Fila) → LSE → t_elem interno.
 - Simulação FIFO (Atividade 1): fila [A, B, C] (frente A, fim C) -> desenfileirar() retira A [B, C] -> desenfileirar() retira B [C] -> enfileirar(D) resulta em [C, D].
 - Otimização: acréscimo de t_elem *fim privado em struct lse. Inspeção de lse_inserir_fim confirma ausência de laços (liga l->fim->prox = novo e atualiza l->fim = novo diretamente).
 - Complexidade: enfileirar passa de O(n) para O(1); desenfileirar/frente O(1); inserir_ordenado/remover pior caso O(n); destruir O(n); espaço extra O(1).
+---
+## Missão 09 (M09) — Integração da Fila de Reprodução
+- Estrutura: struct player { t_musica *atual; t_pilha *historico; t_pilha *avanco; t_fila *fila; }, usando só pilha.h e fila.h.
+- Papéis: a biblioteca (lista) possui as músicas; pilhas e fila guardam só referências.
+- Próximo ≠ avançar: player_proximo consome a frente da fila; player_avancar e player_anterior navegam pelas pilhas sem consumir a fila.
+- Falha de alocação: player_proximo consulta a frente, reproduz e só então desenfileira. Se player_reproduzir falhar, retorna antes de alterar a atual, o avanço e a fila. player_criar libera o que já alocou se algum recurso faltar.
+- Complexidade: enfileirar e consultar O(1) (ponteiro fim da M08); anterior e avançar O(1); próximo O(k+1), com k entradas do avanço a limpar; destruir O(h+a+q).
+
+---
+## Missão 10 (M10) — Persistência da Biblioteca
+- Novo módulo persistencia (persistencia.h e persistencia.c), dependente de lse.h e musica.h. A LSE continua genérica; só a persistência conhece t_musica, e não acessa t_elem.
+- Formato textual: uma música por linha, id;titulo;artista;duracao, na ordem da lista, com duplicatas preservadas. Título e artista têm 1 a 79 bytes, sem ;, CR, LF ou NUL. Aceita LF, CRLF e última linha sem quebra. Arquivo de zero bytes é biblioteca vazia. Sem cabeçalho e sem escape.
+- Por que não gravar ponteiros: o arquivo conserva dados, não endereços; um endereço não vale em outra execução.
+- Contexto do callback: lse_percorrer só entrega a carga, então o arquivo e o indicador de erro ficam em variáveis privadas de persistencia.c, reinicializadas a cada chamada. Solução sequencial, não reentrante e não thread-safe.
+- Propriedade: biblioteca_carregar devolve uma lista nova, dona das músicas. Na troca de biblioteca, carrega-se a nova antes de descartar a antiga; se falhar, nada muda. O player é destruído antes da biblioteca.
+- Complexidade: salvar e carregar O(n) (inserção no fim O(1), graças à M08); memória auxiliar O(1) além da lista; destruir lista parcial O(n).
+- Limite do formato: títulos com ;, CR ou LF não podem ser salvos (biblioteca_salvar retorna 0).

@@ -37,3 +37,17 @@
 - Alinhamento de assinaturas (`t_comparador`) e estruturas auxiliares nos testes incrementais sob `-Wall -Wextra -Wpedantic`.
 - Manutenção dos invariantes de `t_elem *fim` ao esvaziar a lista, remover o último nó ou inserir ordenadamente no final em empates.
 - Sincronização paralela do repositório remoto com `git pull --no-rebase` sem perda de histórico.
+
+---
+## Missão 09 (M09) — Registro da Dupla
+- Integrantes e papéis: Gabriel José e Maria Eduarda.
+- Atividades: t_fila *fila no struct player; criação e destruição completas; player_enfileirar, player_proxima e player_proximo; compilação e testes com módulos anteriores.
+- Decisão técnica: ordem consultar -> reproduzir -> desenfileirar, para preservar a fila se a reprodução falhar.
+- Problema encontrado e solução: ajuste de sintaxe na verificação de alocação no player_criar e compilação direta via gcc no terminal Ubuntu.
+
+---
+## Missão 10 (M10) — Registro da Dupla
+- Integrantes e papéis: Gabriel José e Maria Eduarda.
+- Atividades: criação de include/persistencia.h e src/persistencia.c; salvar com validação prévia; carregar com leitura por caracteres e limpeza em erro; demonstração em duas execuções (demo_m10 salvar e demo_m10 carregar).
+- Decisão técnica: validar todos os registros antes de abrir com "w", para um registro inválido não truncar um arquivo bom.
+- Problema encontrado e solução: correção de operadores lógicos || na validação/parsing em persistencia.c e compilação sem avisos com -std=c11 -Wall -Wextra -Wpedantic.

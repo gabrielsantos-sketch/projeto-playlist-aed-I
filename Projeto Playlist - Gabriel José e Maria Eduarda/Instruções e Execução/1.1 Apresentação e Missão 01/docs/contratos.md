@@ -63,3 +63,16 @@ Para **cada função**, preencher:
 - **`pilha_criar / empilhar / desempilhar / topo / destruir`:** Pré: `pilha != NULL` (exceto criar/destruir). Pós: delega à cabeça da LSE em $O(1)$; `desempilhar` devolve `carga` sem `free`; `destruir` aceita `NULL` e libera `carga` apenas se callback != `NULL`.
 - **`player_criar / reproduzir / anterior / avancar / atual / destruir`:** Pré: `p != NULL` e `m != NULL` em `reproduzir`. Pós: operações atômicas (empilha destino antes de desempilhar origem); `destruir` nunca libera `t_musica`.
 - **`fila_criar / enfileirar / desenfileirar / frente / destruir`:** Delega à LSE (`inserir_fim` $O(1)$, `remover_inicio` $O(1)$, `primeiro` $O(1)$); `desenfileirar` devolve `carga` sem liberá-la.
+
+---
+## Missão 09 (M09) — Contratos
+- player_enfileirar(p, m): 1 em sucesso; 0 se p ou m forem NULL ou faltar memória. Não muda a atual nem as pilhas; duplicatas permitidas.
+- player_proxima(p): frente da fila sem retirar; NULL se vazia ou p NULL.
+- player_proximo(p): reproduz a frente e retira exatamente uma entrada; 0, sem alterar nada, se a fila estiver vazia ou p for NULL. Se a frente já for a atual, consome a entrada sem mexer em histórico e avanço.
+- Propriedade: player_destruir libera pilhas, fila e controlador, nunca as músicas. Fila e pilhas não armazenam NULL.
+
+---
+## Missão 10 (M10) — Contratos
+- int biblioteca_salvar(const t_lse *biblioteca, const char *caminho): exige argumentos não NULL, caminho não vazio e cargas t_musica válidas (sem NULL, textos de 1 a 79 bytes sem ;, CR, LF, duração >= 0). Valida todos os registros ANTES de abrir o arquivo; se algum for inválido, retorna 0 sem tocar no arquivo existente. Retorna 1 se todas as escritas e o fclose tiverem sucesso. Não modifica a lista nem as músicas. Um erro de E/S durante a escrita pode deixar arquivo parcial.
+- t_lse *biblioteca_carregar(const char *caminho): retorna uma nova lista, dona das músicas (liberar com lse_destruir(l, musica_destruir)). Arquivo de zero bytes retorna lista vazia. Retorna NULL para argumento inválido, arquivo inexistente, linha vazia, número de campos diferente de 4, número inválido ou fora do int, duração negativa, texto vazio ou com mais de 79 bytes, linha com mais de 255 bytes, NUL embutido, erro de leitura ou de fechamento, ou falta de memória. Em qualquer erro, fecha o arquivo e destrói a lista parcial. Não trunca campos.
+- Propriedade: a lista carregada possui as músicas; o player apenas as referencia.

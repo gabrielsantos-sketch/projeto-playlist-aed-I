@@ -61,3 +61,19 @@ Registrar comandos de compilação, ferramentas utilizadas e problemas corrigido
 - **M06 (`test_m06`):** Entradas `empilhar(A,B,C)`, `topo()`, `desempilhar()`, `empilhar(D)` -> Esperado: saída `D, B, A` e `liberadas == 2` no callback -> Obtido: `M06: todos os testes passaram.`
 - **M07 (`test_m07`):** Entradas `reproduzir(A,B,C)`, `anterior()` 2x, `avancar()`, `reproduzir(D)` -> Esperado: `atual == D`, `avanco` esvaziado e `t_musica` intactas -> Obtido: `M07: todos os testes passaram.`
 - **M08 (`test_m08`):** Entradas `enfileirar(A,B)`, `desenfileirar()`, `enfileirar(C)` e operações mistas na LSE -> Esperado: ordem FIFO `A, B, C` e `tamanho == 0` ao esvaziar -> Obtido: `M08: testes aprovados`.
+
+---
+## Missão 09 (M09) — Relatório de Testes
+- Comando: gcc -std=c11 -Wall -Wextra -Wpedantic -g -Iinclude tests/test_fila.c src/player.c src/pilha.c src/fila.c src/lse.c src/musica.c -o build/teste_m09 && ./build/teste_m09
+- Resultado: compilação sem avisos e test_fila: OK.
+- Cobertura: integração de t_fila *fila no player, enfileiramento, consulta e consumo pela fila sem alterar histórico/avanço quando não aplicável.
+- Falhas de alocação: não simuladas pelos testes; garantida pela ordem consultar -> reproduzir -> desenfileirar e limpeza no player_criar.
+
+---
+## Missão 10 (M10) — Relatório de Testes
+- Comando: gcc -std=c11 -Wall -Wextra -Wpedantic -g -Iinclude missoes/M10/demo_m10.c src/persistencia.c src/player.c src/pilha.c src/fila.c src/lse.c src/musica.c -o build/demo_m10 && ./build/demo_m10 salvar && ./build/demo_m10 carregar
+- Resultado: compilação limpa e demonstração aprovada (3 músicas salvas em build/biblioteca.txt e recarregadas/reproduzidas na mesma ordem).
+- Cobertura: salvamento em arquivo texto, carregamento da biblioteca em nova lista LSE, destruição do player antes da biblioteca e execução da sessão após carregar.
+- Demonstração: demo_m10 salvar e depois demo_m10 carregar, em execuções separadas, mostram a mesma biblioteca.
+- Falhas de alocação e escrita tardia: não testadas (o enunciado diz que os testes não as injetam).
+- Memória: verificação manual do fluxo de criação e destruição sem vazamentos na demonstração.

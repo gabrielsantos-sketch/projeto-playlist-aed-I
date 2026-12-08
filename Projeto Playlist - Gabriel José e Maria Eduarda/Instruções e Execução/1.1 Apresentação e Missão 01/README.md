@@ -20,8 +20,11 @@ Preencher `docs/arquitetura.md`, `docs/contratos.md`, `docs/diario-de-bordo.md` 
 
 ---
 
-## Estado Atual (Missões M01 a M08 Concluídas)
+## Estado 
 - **Módulos implementados:** `lse` (lista simplesmente encadeada genérica com inserção no fim $O(1)$ via `fim`), `pilha` (LIFO por composição), `player` (histórico e avanço) e `fila` (FIFO por composição).
 - **Como compilar e testar:**
   - Todas as missões integradas: `make test_missoes`
   - Por missão isolada (ex.): `make -f missoes/M08/Makefile.incremental test_m08`
+
+M09 e M10 concluídas: fila de reprodução no player e persistência da biblioteca em arquivo texto.
+Demonstração: demo_m10 salvar e depois demo_m10 carregar (ver missoes/M10/demo_m10.c).
