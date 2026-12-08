@@ -14,6 +14,7 @@ typedef struct {
 static t_app *g_app = NULL;
 static int g_erro = 0;
 
+/* ==================== M01 - M05: Biblioteca (musica / lse) ==================== */
 static int cmp_id(const void *carga, const void *chave) {
     const t_musica *m = (const t_musica *)carga;
     const t_musica *k = (const t_musica *)chave;
@@ -49,6 +50,7 @@ static void app_limpar(t_app *app) {
     }
 }
 
+/* ==================== M10 - M11: Persistencia e sessao ==================== */
 static int app_carregar_arquivo(t_app *app, const char *caminho) {
     if (!app || !caminho || caminho[0] == '\0') return 0;
 
@@ -159,6 +161,7 @@ int main(void) {
         }
 
         switch (op) {
+            /* --- M01 - M05: Cadastro e consulta na biblioteca --- */
             case 1:
                 cadastrar_musica(&app);
                 break;
@@ -166,6 +169,7 @@ int main(void) {
                 printf("Biblioteca (%d musicas):\n", lse_tamanho(app.biblioteca));
                 lse_percorrer(app.biblioteca, cb_imprimir);
                 break;
+            /* --- M06 - M07: Reproducao, atual e historico (pilha) --- */
             case 3: {
                 int id = 0;
                 if (!ler_inteiro("ID para reproduzir: ", &id)) {
@@ -189,6 +193,7 @@ int main(void) {
                 else printf("Atual: %d - %s (%s)\n", m->id, m->titulo, m->artista);
                 break;
             }
+            /* --- M08 - M09: Fila de reproducao e avanco/proximo --- */
             case 5: {
                 int id = 0;
                 if (!ler_inteiro("ID para enfileirar: ", &id)) {
@@ -240,6 +245,7 @@ int main(void) {
                 lse_percorrer(app.biblioteca, cb_enfileirar_tudo);
                 puts(g_erro ? "Falha ao enfileirar todas." : "Biblioteca enfileirada.");
                 break;
+            /* --- M10 - M11: Salvar/carregar e manter sessao em falha --- */
             case 11: {
                 char arq[256];
                 printf("Arquivo para salvar: ");
